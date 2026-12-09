@@ -40,8 +40,8 @@ business:
   short_name: Stonebrook                                  # short form used inside sentences
   trade: landscaping company                          # used in demo notices and the privacy page
   schema_type: LandscapingBusiness                    # for Google. Leave as is.
-  phone: (231) 555-0176                               # 10 digits; every call button uses it
-  email: hello@stonebrooklandscape.example
+  phone: (219) 207-2847                               # 10 digits; every call button uses it
+  email: Sam@martialsys.net
   license: Fully insured · Licensed irrigation installers # optional footer line, or ""
   address:
     street: 19 Orchard Lane
