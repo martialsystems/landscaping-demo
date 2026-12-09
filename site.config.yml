@@ -1,0 +1,478 @@
+# =====================================================================================
+#  SITE.CONFIG.YML  -  the ONE file you edit to make this website yours.
+# =====================================================================================
+#  1. Change the text after each colon.   2. Swap the pictures in /photos (same file names, or
+#  update the paths below).   3. Save, push to GitHub, and the site rebuilds in about a minute.
+#
+#  Rules of thumb
+#   * Keep the indentation (the spaces at the start of each line) exactly as it is.
+#   * Wrap text in "quotes" if it contains a colon (:) or starts with a symbol.
+#   * Lines starting with # are notes to you. They never show on the site.
+#   * You can write {phone}, {email}, {company}, {short}, {city}, {region}, {state}, {street}
+#     and {hours} inside any text.
+#     They are replaced with the values from the "business" section, so you only type them once.
+#   * Text can contain a link like [words to click](page.html). A blank line starts a new paragraph
+#     (use "text: |-" instead of "text: >-" for a field that needs one).
+#   * To add a service, review, FAQ or town, copy one "- " item and edit the copy.
+#   * No prices are shown anywhere on this template. Add your own only if the client asks.
+# =====================================================================================
+
+# ---------- 1. SITE SETTINGS ----------------------------------------------------------
+site:
+  # The public web address of the finished site, with https:// and a final slash.
+  url: https://martialsystems.github.io/landscaping-demo/
+  # true  = shows "demo / fictional company" notices (for sales demos).
+  # false = a real client site: removes every demo notice.
+  demo: true
+  # Where the quote form sends requests. Leave "" and the form only shows a confirmation.
+  # Works with any form service that accepts a normal form post and returns JSON
+  # (for example Formspree or Web3Forms): paste the endpoint address they give you.
+  form_endpoint: ""
+  # Extra hidden fields some form services need, like  access_key: "your-key". Usually empty.
+  form_extra_fields: {}
+  # Show "Site by Martial Web Studios" in the footer of a real (demo: false) site.
+  show_credit: true
+
+# ---------- 2. BUSINESS ---------------------------------------------------------------
+business:
+  name: Stonebrook Lawn & Landscape
+  tagline: "{city}, {region} · since 2008"     # small line under the name in the header
+  short_name: Stonebrook                                  # short form used inside sentences
+  trade: landscaping company                          # used in demo notices and the privacy page
+  schema_type: LandscapingBusiness                    # for Google. Leave as is.
+  phone: (231) 555-0176                               # 10 digits; every call button uses it
+  email: hello@stonebrooklandscape.example
+  license: Fully insured · Licensed irrigation installers # optional footer line, or ""
+  address:
+    street: 19 Orchard Lane
+    city: Willowmere
+    state: MI
+    state_full: Michigan                             # written out, used in titles
+    zip: "49000"
+  hours:                                              # one line per day or group of days
+    - days: Mon – Fri
+      time: 7:00 AM – 5:00 PM
+    - days: Sat
+      time: 8:00 AM – 2:00 PM
+    - days: Sun
+      time: Closed
+  hours_note: Crews are in the field most days. Leave a message or text and we'll reply the same business day.
+  social:                                             # delete a line you don't use, or leave url ""
+    - label: Facebook
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: Google reviews
+      url: ""
+
+# ---------- 3. LOOK: colours and logo mark ---------------------------------------------
+theme:
+  primary: "#3b2f23"        # dark colour: header marks, dark bands, footer accents. Must be dark.
+  accent: "#4d7c0f"         # buttons and highlights. Must be dark enough for white text.
+  accent_light: "#bef264"   # accent used on dark backgrounds. Optional.
+  link: ""                  # text link colour. Leave "" to use a darker accent.
+  heading_font: serif        # headline font: sans | serif | rounded (system fonts, nothing to download)
+  radius: 18                # corner rounding in pixels: 0 = square, up to 24 = very round
+
+logo:
+  icon: leaf                # tree | gable | house | hammer | wrench | drop | bolt | leaf | snowflake | flame
+
+# ---------- 4. BUTTON AND MENU WORDS ---------------------------------------------------
+labels:
+  nav_services: Services
+  nav_process: How it works
+  nav_reviews: Reviews
+  nav_area: Service area
+  nav_faq: FAQ
+  services_heading: What we grow and build           # heading above the services
+  call_label: Call or text                            # tiny label above the phone number in the header
+  cta_short: Free estimate                            # header button, mobile bar, footer link
+  cta_long: Get a free estimate                       # hero button
+  cta_request: Request a free estimate                # button in the bottom banner
+  cta_dock: Estimate                                  # word on the floating contact bar
+  hours_heading: Office hours
+  address_label: "Shop and office:"
+  faq_help: "Don't see yours? Call"
+
+# ---------- 5. HOME PAGE ---------------------------------------------------------------
+home:
+  search:                                             # what Google shows
+    title: "{company} | Landscaping and Lawn Care in {city}, {region}"
+    description: >-
+      Lawn care, garden beds, patios, irrigation and seasonal care plans in {city},
+      {region} since 2008. Free estimates. Call {phone}.
+    share_text: "Lawn care, landscaping, patios, irrigation and seasonal care plans in {city}, {region}."
+
+  hero:                                               # the first screen
+    layout: split                                     # split = text beside the photo, overlay = text over a full-width photo
+    eyebrow: "Landscaping and lawn care · {city}, {region}"
+    headline: A yard that looks cared for in every season.
+    intro: >-
+      Mowing, beds, patios, irrigation and a year-round care plan, handled by one steady crew
+      that learns your yard and shows up when we said we would.
+    highlights:                                       # three short proof points
+      - Local and family-run since 2008
+      - The same crew every visit
+      - Seasonal care plans, no long contracts
+    photo: /photos/hero.jpg
+    photo_description: >-
+      Front yard with a green lawn, curving planting beds of ornamental grasses
+      and white flowers, a flagstone path and a house porch in warm evening light
+    photo_caption: A front yard with shaped beds and a new stone path, Fernhill Row
+
+  at_a_glance:                                        # the strip under the hero (4 items)
+    - title: Free estimates
+      detail: Walk the yard, written plan
+    - title: Same crew every visit
+      detail: They learn your yard
+    - title: Plans for every season
+      detail: Spring start to winter prep
+    - title: Tidy work
+      detail: Edges trimmed, clippings gone
+  services:
+    intro: >-
+      Residential landscaping and lawn care for houses, condos and small commercial
+      sites within about 30 miles of {city}.
+    items:                                            # each service has a photo; the last card can link to the extra page (section 6)
+      - title: Lawn care
+        text: >-
+          Mowing, edging, aeration, overseeding and weed and fertilizer programs, scheduled
+          around your yard's real needs and the weather.
+        photo: /photos/lawn.jpg
+        photo_description: Freshly mowed lawn with crisp light and dark stripes beside a paver walkway and flower beds
+        anchor: lawn
+      - title: Garden beds and mulch
+        text: >-
+          New beds, plantings, edging and fresh mulch. We choose plants that suit your sun, soil
+          and how much time you want to spend on them.
+        photo: /photos/beds.jpg
+        photo_description: Gloved hands planting purple aster flowers into dark mulch beside potted plants
+        anchor: beds
+      - title: Patios and walkways
+        text: >-
+          Flagstone, pavers and stone walls built on a proper base so they stay level. From a small
+          landing to a full patio with seating walls.
+        photo: /photos/patio.jpg
+        photo_description: Curved flagstone patio with a low stone seating wall and planted borders in a backyard
+        anchor: patios
+      - title: Irrigation
+        text: >-
+          Sprinkler installs, zones, spring start-up, fall blow-out and repairs. We set it to
+          water only when your lawn needs it, which saves water and keeps grass healthy.
+        photo: /photos/irrigation.jpg
+        photo_description: Pop-up sprinkler head spraying water in an arc over a green lawn
+        anchor: irrigation
+      - title: Seasonal care plans
+        text: |-
+          One schedule for the whole year: spring start-up, summer upkeep, fall cleanup and winter prep.
+
+          [See what's in each season](seasonal-care.html)
+        photo: /photos/seasonal.jpg
+        photo_description: Wheelbarrow of dark mulch beside a lawn edge with a spring flower bed of tulips, and a shovel and gloves on the grass
+        anchor: plans
+    last_card:
+      title: Not sure where to start?
+      text: >-
+        Tell us what you'd like your yard to feel like, or just what's bothering you, like
+        "the front bed is a mess" or "the back lawn is patchy," and we'll walk it with you. Estimates are free.
+      button: Tell us about your yard
+
+  band:                                               # the dark call-to-action band
+    label: Leaves coming down?
+    headline: Book fall cleanup before the first big leaf drop.
+    text: >-
+      A good fall cleanup protects the lawn, tidies the beds and sets up spring. Our crews fill up
+      quickly once the leaves turn, so early booking gets the best dates.
+    button: See the seasonal plan
+    photo: /photos/autumn.jpg
+    photo_description: >-
+      Backyard lawn in autumn with a large pile of orange leaves, a wooden fence,
+      a leaf rake and a wheelbarrow under golden autumn leaves
+
+  why:
+    label: Why {short}
+    headline: One crew, one plan, and a yard that gets better each year.
+    text: >-
+      We started in {city} in 2008 with a mower and a pickup. We still keep our crews small and
+      steady, so the people who know your yard are the ones working in it.
+    points:
+      - title: The same crew every visit
+        text: >-
+          You get a regular crew who know your yard, your dog and your gate, not a different team every week.
+      - title: A plan in writing
+        text: >-
+          After we walk the yard, you get a written plan with what we'll do and when, so
+          you know what to expect before we start.
+      - title: We show up and we text
+        text: >-
+          You'll get a text the day before and a photo after each visit. Weather
+          delays are communicated early.
+      - title: We leave it tidy
+        text: >-
+          Edges clean, clippings blown off the walks, and tools loaded before we leave.
+  process:
+    headline: From first walk-through to a yard you enjoy
+    steps:
+      - title: Tell us about your yard
+        text: >-
+          Call, text photos, or use the form. We ask what you want, what bothers you, and how
+          much time you want to spend on it.
+      - title: Walk the yard together
+        text: >-
+          We visit, take measurements and notes, and talk through options at your pace.
+      - title: Get a written plan
+        text: >-
+          You receive the scope, the schedule and the total in writing, usually within two business days.
+      - title: We do the work
+        text: >-
+          Your crew arrives on the day we agreed, protects lawns and walks, and works through the plan.
+      - title: Review and adjust
+        text: >-
+          After the first month we check in, and adjust the plan so it fits the yard and your budget.
+  reviews:
+    headline: What homeowners say
+    note: >-
+      Sample reviews written for this demo. A live site would show real reviews
+      with a link to where they were posted.
+    items:
+      - quote: >-
+          Our lawn was patchy and weedy for years. After one season on their plan it's the
+          best on the block, and the same two people have shown up every time.
+        name: Aaron and Beth L.
+        town: Willowmere
+        job: lawn care plan
+      - quote: >-
+          They rebuilt our flower beds and added a small flagstone patio. It looks like it's always
+          been there, and they texted photos along the way.
+        name: Nadia F.
+        town: Fernhill Row
+        job: beds and patio
+      - quote: >-
+          The fall cleanup was done in one day, the sprinklers were blown out, and I got a
+          written plan for spring. I didn't have to chase anyone.
+        name: Walter G.
+        town: Cobb Hollow
+        job: fall cleanup and irrigation
+  service_area:
+    headline: "{city} and about 30 miles around"
+    text: >-
+      We keep our routes tight so crews arrive on schedule. Outside these towns?
+      Call anyway and we'll tell you honestly whether we can reach you.
+    towns:
+      - Willowmere
+      - Fernhill Row
+      - Cobb Hollow
+      - Pennant Lake
+      - Dunmore Heights
+      - East Alder
+      - Hartwell
+      - Sorrel Bend
+      - Quillan
+      - Tamarack Point
+  faq:
+    headline: Questions people ask us
+    items:
+      - question: Do I need to be home?
+        answer: >-
+          No. As long as we can reach the work areas, you don't need to be there. We text the
+          day before and send photos after each visit.
+      - question: How do you charge?
+        answer: >-
+          Defined projects like a patio or a new bed are quoted as a whole in writing. Regular
+          care is quoted per visit or per season. You'll know which before we start.
+      - question: Do I have to sign a long contract?
+        answer: >-
+          No. Seasonal plans are month to month after the first season, and you can pause or
+          change them when your needs change. See [the seasonal plans](seasonal-care.html).
+      - question: When should I book fall cleanup and irrigation blow-out?
+        answer: >-
+          Book as soon as the leaves start to turn, and before the first hard freeze for
+          irrigation. Dates fill up quickly once the weather cools.
+      - question: Are you licensed and insured?
+        answer: >-
+          We're fully insured, and our irrigation installers hold the licenses our state requires.
+          We're happy to send proof for your files.
+      - question: Can you work around pets and kids?
+        answer: >-
+          Yes. Tell us about gates, dogs and play areas, and we'll plan around them. Our crews close
+          gates and keep products out of reach.
+      - question: What if the plants don't make it?
+        answer: >-
+          Call us. New plantings carry a one-year warranty when we also handle the watering plan,
+          and we'll replace what didn't establish.
+  bottom_banner:
+    headline: Let's get your yard started.
+    text: >-
+      Free estimate in writing. Most plans are back to you within two business days.
+
+# ---------- 6. EXTRA PAGE (the third page of the site) ---------------------------------
+# This page is linked from the menu and the dark band on the home page. Rewrite it
+# for any page that helps a customer get ready, like a checklist or a how-it-works page.
+feature:
+  slug: seasonal-care                  # page address: yoursite/<this-name>.html
+  nav_label: Seasonal care plans       # word in the top menu
+  menu_label: See the seasonal plan
+  title: Your yard, season by season
+  meta_description: >-
+    What a year-round lawn and landscape care plan includes: spring start-up, summer upkeep,
+    fall cleanup and winter prep. {company}, {city}, {state}.
+  intro: >-
+    A yard changes all year, and so does what it needs. A seasonal plan puts it on one schedule,
+    so the right work happens at the right time, without you having to remember it.
+  call_button: Call
+  book_button: Get a free estimate
+  checklist:
+    headline: What we do each season
+    items:
+      - title: Spring start-up
+        text: Rake and clear winter debris, edge the beds, apply the first lawn treatment, start the irrigation, and refresh mulch.
+      - title: Summer upkeep
+        text: Weekly or every-other-week mowing, trimming, weed control in beds, and irrigation checks during hot, dry weather.
+      - title: Fall cleanup
+        text: Leaf removal, last mowing, aeration and overseeding when it's needed, and cutting back perennials.
+      - title: Winter prep
+        text: Irrigation blow-out, protecting shrubs, and a last tidy so the yard goes into winter in good shape.
+      - title: Every visit
+        text: A text before we arrive, edges trimmed, walks blown clean, and a photo of the finished work.
+    photo: /photos/seasonal.jpg
+    photo_description: >-
+      Wheelbarrow of dark mulch beside a lawn edge with a spring flower bed of tulips, and a shovel and gloves on the grass
+    caption: Fresh mulch and clean edges are the first job of spring.
+  signs:
+    headline: What every plan includes
+    intro: "However you customize it, you'll always get:"
+    items:
+      - The same crew on a regular schedule
+      - A written plan with dates, before we start
+      - A text the day before and photos after each visit
+      - Lawn edges and walkways cleaned every time
+      - Month-to-month terms after the first season
+    outro: >-
+      Want something that isn't on the list, like a new bed, a patio or an irrigation upgrade? We
+      quote those as separate projects, and they can be added to your plan at any time.
+    photo: /photos/autumn.jpg
+    photo_description: Backyard lawn in autumn with a large pile of orange leaves, a wooden fence, a leaf rake and a wheelbarrow under golden autumn leaves
+    caption: Fall cleanup protects the lawn and sets up the spring.
+  steps:
+    headline: How a plan works
+    intro: Here's how we set up and run your plan.
+    items:
+      - title: A walk through your yard
+        text: We look at sun, soil, drainage and what you want from the space, and take notes.
+      - title: A written plan
+        text: You receive the visits, what's included in each season and the total, in writing.
+      - title: A start date
+        text: We schedule the first visit around the weather and your calendar, and text you the day before.
+      - title: Regular visits
+        text: The same crew handles each visit, and you get photos when they're done.
+      - title: Adjust any time
+        text: Tell us what's working and what isn't. We update the plan, with no penalty.
+    note:
+      title: Watch out for door-to-door offers
+      text: >-
+        Be careful with anyone who shows up unasked, wants cash up front, or can't give you a
+        written plan and proof of insurance. A local company with a permanent address and references
+        won't need to.
+
+# ---------- 7. REQUEST FORM PAGE ---------------------------------------------------------
+estimate:
+  title: Free landscaping estimate
+  meta_description: >-
+    Request a free written estimate from {company} in {city}, {state}. Lawn care, garden beds,
+    patios, irrigation and seasonal plans. Call {phone}.
+  heading: Request a free estimate
+  intro: >-
+    Tell us about your yard. Someone from our team will reply within one business day, usually
+    with a few questions and a time to walk the property.
+  needs_legend: What do you need?
+  needs:                               # tap-to-choose options (value is what gets sent)
+    - Lawn care or mowing
+    - Garden beds or planting
+    - Patio or walkway
+    - Irrigation
+    - Seasonal care plan
+    - Cleanup
+  selects:                             # up to two extra drop-down questions
+    - name: home
+      label: Type of property
+      options: [House, Condo or townhome, Rental property, Small business]
+    - name: size
+      label: Yard size
+      options: [Not sure, Small (city lot), Medium, Large (over half an acre)]
+  radios:                              # extra choose-one questions
+    - name: urgent
+      legend: Is there storm damage or a safety problem right now?
+      options: ["Yes", "No", Not sure]
+      default: "No"
+    - name: time
+      legend: Best time to reach you
+      options:
+        - Morning
+        - Afternoon
+        - {value: Evening, label: After 5 PM}
+        - {value: Any, label: Any time}
+      default: Any
+  note_label: Tell us about your yard
+  note_hint: For example "the front bed needs to be redone, the back lawn is patchy, and I'd like a small patio".
+  submit_label: Send request
+  done_title: Request received
+  done_text: Thanks. We have your request and will be in touch within one business day.
+  urgent:                              # the dark box beside the form
+    title: Storm damage or a safety problem?
+    text: Stay clear of downed power lines and call the utility first. For fallen branches, flooding or other cleanup, call us and we'll help as soon as we can.
+  next_steps:
+    - We reply within one business day.
+    - We walk your yard, or review photos.
+    - You get a written plan and pick a start date.
+
+# ---------- 8. CHAT HELPER ---------------------------------------------------------------
+# The little chat button answers common questions from the text below (in demo mode, no AI,
+# nothing is sent anywhere). "k" = words a visitor might type, "a" = the answer,
+# "n" = optional follow-up question ("c: true" also offers to leave contact details).
+chat:
+  greeting: Hi! Ask about lawn care, garden beds, patios, irrigation, seasonal plans or our hours.
+  fallback: I'm not sure about that one. Leave your details below and the office will get back to you, or call {phone}.
+  leadAsk: Happy to set that up. Leave your name and a phone number or email below and the office will be in touch.
+  leadThanks: Thanks{name}! On the live site, your details would go to the office by email and someone from the team would get back to you to set up your estimate.
+  noItem: I don't see "{thing}" listed on this site, so I can't answer that. Leave your details below and the office will get back to you.
+  noItemGeneric: I don't see that on this site, but the office can answer it. Leave your details below and they'll get back to you.
+  contactIntro: The office will get back to you.
+  noteHint: Tell us about your yard. For example, a patchy lawn and a new bed. (300 characters max)
+  no_price: The site doesn't list a price for that. Estimates are free and in writing. Leave your details below and the office will get back to you.
+  items:                               # answers about specific services
+    - k: [lawn, mow, mowing, grass, weed, weeds, fertilizer, aerate, aeration, overseed, patchy]
+      a: We handle mowing, edging, aeration, overseeding and weed and fertilizer programs. See [lawn care](./#lawn).
+    - k: [bed, beds, mulch, plant, plants, planting, flowers, garden, shrub, shrubs, edging]
+      a: We build new beds, plant, edge and mulch, choosing plants that suit your sun and soil. See [garden beds and mulch](./#beds).
+    - k: [patio, walkway, path, stone, flagstone, paver, pavers, wall, hardscape]
+      a: We build patios, walkways and stone walls on a proper base so they stay level. See [patios and walkways](./#patios).
+    - k: [irrigation, sprinkler, sprinklers, water, watering, blow out, blow-out, start-up, zone]
+      a: We install, repair and winterize sprinkler systems, and set them to water only when needed. See [irrigation](./#irrigation).
+    - k: [plan, plans, seasonal, season, year-round, contract, spring, summer, fall, winter, cleanup, leaves]
+      a: A seasonal plan puts spring start-up, summer upkeep, fall cleanup and winter prep on one schedule, month to month after the first season. See [seasonal care plans](seasonal-care.html).
+    - k: [estimate, quote]
+      free: true
+      a: Estimates are free and in writing, usually within one or two business days. You can request one on [the estimate page](estimate.html).
+      contact: true
+  answers:                             # general answers; "priority: true" is checked first
+    - k: [hour, open, close, saturday, sunday, weekend, when]
+      a: "The office is open {hours}."
+      n: {q: "Want to request a free estimate?", c: true}
+    - k: [price, cost, how much, expensive, rates, hourly]
+      a: The site doesn't list prices. Estimates are free and in writing; projects are quoted as a whole and regular care per visit or season. See [the FAQ](./#faq).
+      n: {q: "Want a free written estimate?", c: true}
+    - k: [license, licensed, insured, insurance, warranty, guarantee]
+      a: We're fully insured and our irrigation installers are licensed. New plantings carry a one-year warranty when we also handle the watering plan.
+      n: {q: "Want a free estimate?", c: true}
+    - k: [area, where, serve, town, miles, address, location]
+      a: We serve {city} and about 30 miles around. The shop and office are at {street}. See [service area](./#area).
+      n: {q: "Want a free estimate for your yard?", c: true}
+    - k: [financ, payment, pay]
+      a: The site doesn't cover payment or financing. Call {phone} and the office can explain.
+    - k: [be home, be there, pets, dog, gate, key]
+      a: You don't need to be home. Tell us about gates and pets and we'll plan around them.
+      n: {q: "Want to request a free estimate?", c: true}
+    - k: [phone, call, contact, email, text]
+      a: Call or text {phone}, or email {email}.
+    - k: [hi, hello, hey]
+      a: Hi! Thinking about lawn care, a new bed, a patio or a seasonal plan?
